@@ -54,6 +54,9 @@ struct MenuView: View {
                     .simultaneousGesture(TapGesture().onEnded { NSApp.activate(ignoringOtherApps: true) })
                     .keyboardShortcut(",")
                 Spacer()
+                Text(verbatim: "\(Bundle.main.version) (\(Bundle.main.build))")
+                    .font(.caption).monospacedDigit().foregroundStyle(.tertiary)
+                Spacer()
                 Button("Quit") { NSApp.terminate(nil) }.keyboardShortcut("q")
             }
             .buttonStyle(.borderless)
